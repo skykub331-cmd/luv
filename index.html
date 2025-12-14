@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>For You</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 28px;
+      width: 420px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+      animation: pop 0.6s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h3, h2 {
+      color: #ff5c8a;
+    }
+
+    p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* ลูกศรเด้ง */
+    .arrow {
+      margin-top: 30px;
+      font-size: 36px;
+      cursor: pointer;
+      color: #ff7aa2;
+      animation: bounce 1.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(10px); }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff7aa2, #ff5c8a);
+      color: white;
+      font-size: 18px;
+      font-family: 'Kanit', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 20px rgba(255, 92, 138, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255, 92, 138, 0.45);
+    }
+
+    .again-btn {
+      background: white;
+      color: #ff5c8a;
+      border: 2px solid #ff7aa2;
+      box-shadow: none;
+    }
+
+    #finalMsg {
+      font-size: 20px;
+      margin-top: 20px;
+      color: #444;
+      min-height: 60px;
+      animation: fadeIn 0.6s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="page active" id="page1">
+      <h1>ว่างายยย พี่เฮอินนน วันนี้เหนื่อยมั้ยยย</h1>
+      <p>แฮะ สกายนั่งทำให้พี่เฮโดยเฉพาะเลยนะ อย่าลืมดีใจเยอะ ๆ ด้วยนะคับ  ^^</p>
+      <div class="arrow" onclick="goToPage2()">➜</div>
+    </div>
+
+    <div class="page" id="page2">
+      <h2>มามาเข้าเรื่อง</h2>
+      <p>ถ้าวันนี้ทำงานเหนื่อย หรือเจอเรื่องแย่ๆมา</p>
+      <button onclick="goToPage3()">มา กดตงนีเรยอวร</button>
+    </div>
+
+    <div class="page" id="page3">
+      <h3>(ㅅ´ ˘ `)♡</h3>
+      <div id="finalMsg"></div>
+      <button class="again-btn" onclick="randomFinalMsg()">มีอีก ๆ นะ หึหึ</button>
+    </div>
+
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+      });
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function goToPage2() {
+      showPage("page2");
+    }
+
+    function goToPage3() {
+      showPage("page3");
+      randomFinalMsg();
+    }
+
+    const messages = [
+      "เอางี้วันนี้พี่เฮเก่งมากแล้วนะ ถึงจะเก่งทุกวันอยุ่แรวก้อเถอะ แต่ยังไงพี่เฮก้อทำมันออกมาได้ดีมาดมาดทุกเรื่องเลยทั้งงานทั้งเรื่องอื่นๆ ไม่รุ้ว่าใครหรือพี่เฮคิดยังไงสกายไม่สนหรอก แต่สกายภุมิใจในตัวพี่นะดีใจด้วยที่ได้เจอ พี่เฮเป้นตัวของตัวเองในแบบนี้คือมันเพอเฟคที่สุดแรวแถมน่ารักที่สุดในใจสกายด้วย มั่นใจไว้เย้อเย้อ ^^",
+      "งืม ถ้าวันนี้มันเหนื่อย ม้าก มาก แบบไม่รู้จะอธิบายยังไง ใจก้อล้ากายก้อเหนื่อย อยากขอให้รู้ไว้อย่างหนึ่งเลยสกายพร้อมอยู่ให้กำลังใจให้กอดอยู่ตรงนี้ในทุกทุกเวลาทิ่แกต้องการ",
+      "ถ้าวันนี้มันโหล่ยโท่ย ก้อชั่งหัวมันสิ่ แครทำไมอะ พี่เฮยังมีวันอื่น ๆ ที่ยังสามาดยิ้มได้ และควรยิ้มเยอะๆเลยด้วย กินของอร่อย ๆ ให้เตมอิ่ม  เพราะสกายอยากให้พี่เฮมีความสุขนะ หวังจากใจจริงเลย",
+      "ถ้าวันไหนมีอะไรหรือใครใจร้ายใส่พี่เฮ พี่เฮต้องรีบมาฟ้องสกายเลยนะ สกายจะไปจัดการมันเอง ^^ แต่ถ้าว่าวันนั้นสกายไม่ได้อยู่แล้วพี่มาเปิดข้อความนี้อ่านนะ พี่เฮจะได้รุ้ว่าพี่คือคนที่เหมาะสมกับความรักมาก ๆ แบบ มากที่สุดเลยอะ พักได้ เหนื่อยได้ แต่ขอแค่พี่อย่าลืมว่าคุนค่าของพี่เฮไม่ได้หายไปเพราะวันแย่แย่แบบนี้เรย",
+      "เหนื่อยมากมั้ยคับ ไม่ต้องเก่งตลอดเวลาเข้าใจมั้ย พี่เฮไม่ใช่ซุปเป้อฮีโล่ วันนี้มันอาจจะเหนื่อยมีเรื่องแย่ ๆ ทำให้นอย แต่อย่าลืมว่าพี่เฮทำเต้มที่ที่สุดแล้วแล้วนะ ",
+      "มากอดมาพ่เฮ พี่เป้นตัวเองในแบบที่สมบุนที่สุดแล้ว เพราะเป็นแบบนี้พี่เลยน่ารักที่สุดในใจสกายแล้ว แค่นี้มันก้อดีดีโค้ตโค้ตแรวอะ พี่เก่งกว่าตัวเองในเมื่อวานอีกเก่งขึ้นในทุกๆวัน เพราะงั้นเชื่อผม อย่าคิดมากจนหนักหัวเลยคนเก่ง อะไรที่มันดีอยุ่แล้วก้อไม่ควรไปแก้มันเหมือนเวลาสกายเขียนโค้ดอะ ถถุถถถถ",
+      "พี่ดีพี่เก่งมากที่สุดในโลกแล้ว อย่างน้อยก้อสำหรับผม เข้าใจมั้ย ไม่ว่าจะมีอะไรแย่แย่เข้ามาทำให้พี่เฮอินเหนื่อยใจ แต่เมินมันไปซะ กลับมาระบายมาบ่นให้สกายฟัง และจำไว้ให้ขึ้นใจว่าพี่เฮอินเป้นสิ่งมีชีวิตที่คู่ควรกับรอยยิ้มสัดสุดเรย",
+      "มากอดมั้ยหล่ะ ผ่านการใช้ชีวิตในโลกที่เอาแน่เอานอนไรไม่ได้เลยขนาดนี้อะ แมงโค้ตเท่เลยรู้ตัวป่าว สมควรถูกโอบกอดด้วยความรักจากทุก ๆ คนเลยและสกายด้วย ไม่รู้ว่าตอนนี้มีกี่คน แต่มีชั้นคนนึงอะที่พร้อมกอดพี่เฮอินภูมิใจไว้เยอะ ๆ ",
+      "ผมไม่รุ้จะปลอบพี่เฮได้เก่งเท่าคนอื่นไหม แต่ขออวยพรให้โลกนี้ใจดีกับพี่เฮอินมากมาก แมวทุกตัวอ้อน ดอกไม้ทุกดอกหอม แต่ถึงที่พูดมาทั้งหมดนั้นจะไม่ใจดีกันแก ผมก้อจะใจดีกับพี่เฮเสมออยุ่ดี ไม่รู้ว่าช่วยได้เยอะไหม แต่ก้อหวังว่ามันจะช่วยเยียวยาพี่เฮได้ไม่มากก้อน้อยนะ",
+      "พี่เฮรุ้ไว้นะ ว่าสกายรอปลอบพี่เฮอยู่ตรงนี้ ถ้าอยากพักสกายก้อจะคอยกอดพี่เฮ ถ้าอยากระบายสกายก้อจะตั้งใจรับฟังปัญหาพี่เอง นี่ เปนไงเท่มั้ย หึหึ ไม่ต้องรีบดีขึ้นก้อได้ สกายไม่รีบไปไหนอยู่แล้ว พี่ไม่ได้อ่อนแอเลย มันแค่เหนื่อยบ้าง ประปราย เดี๋ยวมันก้อผ่านไปเหมือนทุกครั้งที่มันมา พี่เฮไม่ได้ใจร้ายด้วย",
+       "สกายดีใจนะที่ได้เจอพี่อาจจะในช่สงเวลาหนึ่ง แต่ีความสุขมากๆ ขอบคุณที่เข้ามาทำให้สกายรู้สึกว่าโลกนี้น่าอยู่ขึ้นนะ แล้วขอโทษบางสิ่งที่ทำให้พี่เหนื่อยหรือเสียใจ สุดท้ายนี้ตั้งใจทำงานใช้ชีวิตให้มีความสุขนะ สกายจะรอวันที่วิ่งกลับมากอดและเปิดใจให้สกายเต็มร้อยนะคับ สกายจะตั้งใจเรียนเผื่อมาดูแลพี่ดีดีนะ รักพี่เฮ อิอิ",
+    ];
+
+    function randomFinalMsg() {
+      const index = Math.floor(Math.random() * messages.length);
+      const msgEl = document.getElementById("finalMsg");
+      msgEl.style.opacity = 0;
+      setTimeout(() => {
+        msgEl.innerText = messages[index];
+        msgEl.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+
+</body>
+</html>
